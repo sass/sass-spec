@@ -1,0 +1,331 @@
+<===> color/max/input.scss
+@use "sass:color";
+a {b: color.alpha(red)}
+
+<===> color/max/output.css
+a {
+  b: 1;
+}
+
+<===> color/max/warning
+DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.alpha(red)}
+  |       ^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> color/min/input.scss
+@use "sass:color";
+a {b: color.alpha(rgba(red, 0))}
+
+<===> color/min/output.css
+a {
+  b: 0;
+}
+
+<===> color/min/warning
+DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.alpha(rgba(red, 0))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> color/middle/input.scss
+@use "sass:color";
+a {b: color.alpha(rgba(red, 0.42))}
+
+<===> color/middle/output.css
+a {
+  b: 0.42;
+}
+
+<===> color/middle/warning
+DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.alpha(rgba(red, 0.42))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> color/named/input.scss
+@use "sass:color";
+a {b: color.alpha($color: rgba(red, 0.73))}
+
+<===> color/named/output.css
+a {
+  b: 0.73;
+}
+
+<===> color/named/warning
+DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.alpha($color: rgba(red, 0.73))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> opacity/positional/input.scss
+@use "sass:color";
+a {b: color.opacity(rgba(red, 0.2))}
+
+<===> opacity/positional/output.css
+a {
+  b: 0.2;
+}
+
+<===> opacity/positional/warning
+DEPRECATION WARNING [color-opacity]: color.opacity() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.opacity(rgba(red, 0.2))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> opacity/named/input.scss
+@use "sass:color";
+a {b: color.opacity($color: rgba(red, 0.2))}
+
+<===> opacity/named/output.css
+a {
+  b: 0.2;
+}
+
+<===> opacity/named/warning
+DEPRECATION WARNING [color-opacity]: color.opacity() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.opacity($color: rgba(red, 0.2))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> opacity/filter/input.scss
+a {b: opacity(10%)}
+
+<===> opacity/filter/output.css
+a {
+  b: opacity(10%);
+}
+
+<===>
+================================================================================
+<===> opacity/with_css_var/input.scss
+a {b: opacity(var(--c))}
+
+<===> opacity/with_css_var/output.css
+a {
+  b: opacity(var(--c));
+}
+
+<===>
+================================================================================
+<===> opacity/with_calc/input.scss
+a {b: opacity(calc(1 + 2))}
+
+<===> opacity/with_calc/output.css
+a {
+  b: opacity(3);
+}
+
+<===>
+================================================================================
+<===> opacity/with_unquoted_calc/input.scss
+@use "sass:string";
+a {b: opacity(string.unquote('calc(1)'))}
+
+<===> opacity/with_unquoted_calc/output.css
+a {
+  b: opacity(calc(1));
+}
+
+<===>
+================================================================================
+<===> error/too_few_args/input.scss
+@use "sass:color";
+a {b: color.alpha()}
+
+<===> error/too_few_args/error
+Error: Missing argument $color.
+  ,--> input.scss
+2 | a {b: color.alpha()}
+  |       ^^^^^^^^^^^^^ invocation
+  '
+  ,
+1 | @function alpha($color) {
+  |           ============= declaration
+  '
+  input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> error/too_many_args/input.scss
+a {b: alpha(red, green)}
+
+<===> error/too_many_args/error
+Error: Only 1 argument allowed, but 2 were passed.
+  ,
+1 | a {b: alpha(red, green)}
+  |       ^^^^^^^^^^^^^^^^^
+  '
+  input.scss 1:7  root stylesheet
+
+<===>
+================================================================================
+<===> error/type/input.scss
+@use "sass:color";
+a {b: color.alpha(1)}
+
+<===> error/type/error
+DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.alpha(1)}
+  |       ^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+Error: $color: 1 is not a color.
+  ,
+2 | a {b: color.alpha(1)}
+  |       ^^^^^^^^^^^^^^
+  '
+  input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> error/filter/input.scss
+@use "sass:color";
+a {b: color.alpha(c=d)}
+
+<===> error/filter/error
+DEPRECATION WARNING [color-opacity]: color.alpha() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.alpha(c=d)}
+  |       ^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+Error: $color: c=d is not a color.
+  ,
+2 | a {b: color.alpha(c=d)}
+  |       ^^^^^^^^^^^^^^^^
+  '
+  input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> error/opacity/number/input.scss
+@use "sass:color";
+a {b: color.opacity(1)}
+
+<===> error/opacity/number/error
+DEPRECATION WARNING [color-opacity]: color.opacity() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.opacity(1)}
+  |       ^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+Error: $color: 1 is not a color.
+  ,
+2 | a {b: color.opacity(1)}
+  |       ^^^^^^^^^^^^^^^^
+  '
+  input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> error/with_module/type/input.scss
+@use "sass:color";
+a {b: color.opacity(var(--c))}
+
+<===> error/with_module/type/error
+DEPRECATION WARNING [color-opacity]: color.opacity() is deprecated. Suggestion:
+
+color.channel($color, "alpha")
+
+More info: https://sass-lang.com/d/color-opacity
+
+  ,
+2 | a {b: color.opacity(var(--c))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
+Error: $color: var(--c) is not a color.
+  ,
+2 | a {b: color.opacity(var(--c))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^
+  '
+  input.scss 2:7  root stylesheet
+
+<===>
+================================================================================
+<===> error/non_legacy/input.scss
+@use "sass:color";
+a {b: color.alpha(color(srgb 1 1 1))}
+
+<===> error/non_legacy/error
+Error: color.alpha() is only supported for legacy colors. Please use color.channel() instead.
+  ,
+2 | a {b: color.alpha(color(srgb 1 1 1))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+  input.scss 2:7  root stylesheet
