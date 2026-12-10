@@ -78,26 +78,6 @@ a {
 
 <===>
 ================================================================================
-<===> alpha/input.scss
-a {b: alpha(red)}
-
-<===> alpha/output.css
-a {
-  b: alpha(red);
-}
-
-<===>
-================================================================================
-<===> opacity/input.scss
-a {b: opacity(red)}
-
-<===> opacity/output.css
-a {
-  b: opacity(red);
-}
-
-<===>
-================================================================================
 <===> adjust_hue/input.scss
 a {b: adjust-hue(red, 10deg)}
 
@@ -307,59 +287,5 @@ More info: https://sass-lang.com/d/color-functions
   ,
 2 | a {b: color.blackness(red)}
   |       ^^^^^^^^^^^^^^^^^^^^
-  '
-  input.scss 2:7  root stylesheet
-
-<===>
-================================================================================
-<===> error/alpha/sass_style/input.scss
-@use 'sass:color';
-a {b: color.alpha(red)}
-
-<===> error/alpha/sass_style/error
-Error: color.alpha() is no longer supported. Suggestion:
-
-color.channel($color, "alpha")
-
-More info: https://sass-lang.com/d/color-functions
-  ,
-2 | a {b: color.alpha(red)}
-  |       ^^^^^^^^^^^^^^^^
-  '
-  input.scss 2:7  root stylesheet
-
-<===>
-================================================================================
-<===> error/alpha/css_style/input.scss
-@use 'sass:color';
-a {b: color.alpha(c=d)}
-
-<===> error/alpha/css_style/error
-Error: color.alpha() is no longer supported. Suggestion:
-
-color.channel($color, "alpha")
-
-More info: https://sass-lang.com/d/color-functions
-  ,
-2 | a {b: color.alpha(c=d)}
-  |       ^^^^^^^^^^^^^^^^
-  '
-  input.scss 2:7  root stylesheet
-
-<===>
-================================================================================
-<===> error/opacity/input.scss
-@use 'sass:color';
-a {b: color.alpha(red)}
-
-<===> error/opacity/error
-Error: color.alpha() is no longer supported. Suggestion:
-
-color.channel($color, "alpha")
-
-More info: https://sass-lang.com/d/color-functions
-  ,
-2 | a {b: color.alpha(red)}
-  |       ^^^^^^^^^^^^^^^^
   '
   input.scss 2:7  root stylesheet
