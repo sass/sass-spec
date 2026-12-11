@@ -7,6 +7,17 @@ a {
 }
 
 <===> color/warning
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.alpha instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ,
+1 | a {b: alpha(#abcdef)}
+  |       ^^^^^^^^^^^^^^
+  '
+    input.scss 1:7  root stylesheet
+
 DEPRECATION WARNING [color-opacity]: alpha() is deprecated. Suggestion:
 
 color.channel($color, "alpha")
@@ -60,6 +71,17 @@ a {
 a {b: alpha("c=d")}
 
 <===> error/quoted_string/error
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.alpha instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ,
+2 | a {b: alpha("c=d")}
+  |       ^^^^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
 DEPRECATION WARNING [color-opacity]: alpha() is deprecated. Suggestion:
 
 color.channel($color, "alpha")
@@ -86,6 +108,17 @@ Error: $color: "c=d" is not a color.
 a {b: alpha(cd)}
 
 <===> error/unquoted_string/no_equals/error
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.alpha instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ,
+2 | a {b: alpha(cd)}
+  |       ^^^^^^^^^
+  '
+    input.scss 2:7  root stylesheet
+
 DEPRECATION WARNING [color-opacity]: alpha() is deprecated. Suggestion:
 
 color.channel($color, "alpha")
@@ -113,6 +146,17 @@ Error: $color: cd is not a color.
 a {b: alpha(string.unquote("1=c"))}
 
 <===> error/unquoted_string/non_identifier_before_equals/error
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use color.alpha instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ,
+3 | a {b: alpha(string.unquote("1=c"))}
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  '
+    input.scss 3:7  root stylesheet
+
 DEPRECATION WARNING [color-opacity]: alpha() is deprecated. Suggestion:
 
 color.channel($color, "alpha")
