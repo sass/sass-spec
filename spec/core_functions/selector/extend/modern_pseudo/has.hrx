@@ -31,11 +31,11 @@ a {
 
 <===>
 ================================================================================
-<===> simple_target/lhast_extender/input.scss
+<===> simple_target/list_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c)", ".c", ".d, .e")}
 
-<===> simple_target/lhast_extender/output.css
+<===> simple_target/list_extender/output.css
 a {
   b: :has(.c, .d, .e);
 }
@@ -75,11 +75,11 @@ a {
 
 <===>
 ================================================================================
-<===> compound_target/lhast_extender/input.scss
+<===> compound_target/list_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c.d)", ".c", ".e, .f")}
 
-<===> compound_target/lhast_extender/output.css
+<===> compound_target/list_extender/output.css
 a {
   b: :has(.d:is(.c, .e, .f));
 }
@@ -119,55 +119,55 @@ a {
 
 <===>
 ================================================================================
-<===> complex_target/lhast_extender/input.scss
+<===> complex_target/list_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c .d)", ".d", ".e, .f")}
 
-<===> complex_target/lhast_extender/output.css
+<===> complex_target/list_extender/output.css
 a {
   b: :has(.c :is(.d, .e, .f));
 }
 
 <===>
 ================================================================================
-<===> lhast_target/single_extender/input.scss
+<===> list_target/single_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c, .d)", ".d", ".e")}
 
-<===> lhast_target/single_extender/output.css
+<===> list_target/single_extender/output.css
 a {
   b: :has(.c, .d, .e);
 }
 
 <===>
 ================================================================================
-<===> lhast_target/compound_extender/input.scss
+<===> list_target/compound_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c, .d)", ".d", ".e.f")}
 
-<===> lhast_target/compound_extender/output.css
+<===> list_target/compound_extender/output.css
 a {
   b: :has(.c, .d, .e.f);
 }
 
 <===>
 ================================================================================
-<===> lhast_target/complex_extender/input.scss
+<===> list_target/complex_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c, .d)", ".d", ".e .f")}
 
-<===> lhast_target/complex_extender/output.css
+<===> list_target/complex_extender/output.css
 a {
   b: :has(.c, .d, .e .f);
 }
 
 <===>
 ================================================================================
-<===> lhast_target/lhast_extender/input.scss
+<===> list_target/list_extender/input.scss
 @use "sass:selector";
 a {b: selector.extend(":has(.c, .d)", ".d", ".e, .f")}
 
-<===> lhast_target/lhast_extender/output.css
+<===> list_target/list_extender/output.css
 a {
   b: :has(.c, .d, .e, .f);
 }

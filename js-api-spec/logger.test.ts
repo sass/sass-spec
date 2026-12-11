@@ -14,11 +14,23 @@ it('emits debug to stderr by default', () => {
   expect(stdio.err).not.toBe('');
 });
 
-// TODO: Revive this test from Git history once we add new, post-2.0.0
-// deprecations.
-//
-// describe('deprecation warning', () => {
-// });
+describe('deprecation warning', () => {
+  // Regression test for sass/dart-sass#1790
+  it('passes the message and span to the logger', done => {
+    compileString('a {b: if(true, 1, 2)}', {
+      logger: {
+        warn(message: string, {span}: {span?: SourceSpan}) {
+          expect(message).toContain('The Sass if() syntax');
+          expect(span?.start.line).toBe(0);
+          expect(span?.start.column).toBe(6);
+          expect(span?.end.line).toBe(0);
+          expect(span?.end.column).toBe(20);
+          done();
+        },
+      },
+    });
+  });
+});
 
 describe('with @warn', () => {
   it('passes the message and stack trace to the logger', done => {
