@@ -21,16 +21,7 @@ $arg: join((), 5%);
   function: dark(#102030, 5%);
   function2: dark2(#102030, 5%);
 }
-<===> output.css
-.single {
-  direct: rgb(3.7745098039%, 7.5490196078%, 11.3235294118%);
-  arg: rgb(3.7745098039%, 7.5490196078%, 11.3235294118%);
-  call: rgb(3.7745098039%, 7.5490196078%, 11.3235294118%);
-  function: rgb(3.7745098039%, 7.5490196078%, 11.3235294118%);
-  function2: rgb(3.7745098039%, 7.5490196078%, 11.3235294118%);
-}
-
-<===> warning
+<===> error
 DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
 Use list.join instead.
 
@@ -43,54 +34,6 @@ More info and automated migrator: https://sass-lang.com/d/import
     input.scss 14:7  root stylesheet
 
 DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use color.adjust instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-   ,
-17 |   direct: darken(#102030, 5%);
-   |           ^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 17:11  root stylesheet
-
-DEPRECATION WARNING [color-functions]: darken() is deprecated. Suggestions:
-
-color.scale($color, $lightness: -39.84375%)
-color.adjust($color, $lightness: -5%)
-
-More info: https://sass-lang.com/d/color-functions
-
-   ,
-17 |   direct: darken(#102030, 5%);
-   |           ^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 17:11  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use color.adjust instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-   ,
-18 |   arg: darken(#102030, $arg...);
-   |        ^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 18:8  root stylesheet
-
-DEPRECATION WARNING [color-functions]: darken() is deprecated. Suggestions:
-
-color.scale($color, $lightness: -39.84375%)
-color.adjust($color, $lightness: -5%)
-
-More info: https://sass-lang.com/d/color-functions
-
-   ,
-18 |   arg: darken(#102030, $arg...);
-   |        ^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 18:8  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
 Use meta.call instead.
 
 More info and automated migrator: https://sass-lang.com/d/import
@@ -101,134 +44,10 @@ More info and automated migrator: https://sass-lang.com/d/import
    '
     input.scss 19:9  root stylesheet
 
-DEPRECATION WARNING [call-string]: Passing a string to call() is deprecated and will be illegal in Dart Sass 2.0.0.
-
-Recommendation: call(get-function("darken"))
-
+Error: $function: "darken" is not a function reference.
+Call meta.get-function() to get a reference for a function name.
    ,
 19 |   call: call('darken', #102030, $arg...);
    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    '
-    input.scss 19:9  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use color.adjust instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-   ,
-19 |   call: call('darken', #102030, $arg...);
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 19:9  root stylesheet
-
-DEPRECATION WARNING [color-functions]: darken() is deprecated. Suggestions:
-
-color.scale($color, $lightness: -39.84375%)
-color.adjust($color, $lightness: -5%)
-
-More info: https://sass-lang.com/d/color-functions
-
-   ,
-19 |   call: call('darken', #102030, $arg...);
-   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 19:9  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use meta.call instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-  ,
-5 |   @return call('darken', $color, $args...);
-  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  '
-    input.scss 5:11   dark()
-    input.scss 20:13  root stylesheet
-
-DEPRECATION WARNING [call-string]: Passing a string to call() is deprecated and will be illegal in Dart Sass 2.0.0.
-
-Recommendation: call(get-function("darken"))
-
-  ,
-5 |   @return call('darken', $color, $args...);
-  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  '
-    input.scss 5:11   dark()
-    input.scss 20:13  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use color.adjust instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-  ,
-5 |   @return call('darken', $color, $args...);
-  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  '
-    input.scss 5:11   dark()
-    input.scss 20:13  root stylesheet
-
-DEPRECATION WARNING [color-functions]: darken() is deprecated. Suggestions:
-
-color.scale($color, $lightness: -39.84375%)
-color.adjust($color, $lightness: -5%)
-
-More info: https://sass-lang.com/d/color-functions
-
-  ,
-5 |   @return call('darken', $color, $args...);
-  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  '
-    input.scss 5:11   dark()
-    input.scss 20:13  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use meta.call instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-   ,
-11 |   @return call('darken', $args...);
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 11:11  dark2()
-    input.scss 21:14  root stylesheet
-
-DEPRECATION WARNING [call-string]: Passing a string to call() is deprecated and will be illegal in Dart Sass 2.0.0.
-
-Recommendation: call(get-function("darken"))
-
-   ,
-11 |   @return call('darken', $args...);
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 11:11  dark2()
-    input.scss 21:14  root stylesheet
-
-DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
-Use color.adjust instead.
-
-More info and automated migrator: https://sass-lang.com/d/import
-
-   ,
-11 |   @return call('darken', $args...);
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 11:11  dark2()
-    input.scss 21:14  root stylesheet
-
-DEPRECATION WARNING [color-functions]: darken() is deprecated. Suggestions:
-
-color.scale($color, $lightness: -39.84375%)
-color.adjust($color, $lightness: -5%)
-
-More info: https://sass-lang.com/d/color-functions
-
-   ,
-11 |   @return call('darken', $args...);
-   |           ^^^^^^^^^^^^^^^^^^^^^^^^
-   '
-    input.scss 11:11  dark2()
-    input.scss 21:14  root stylesheet
+  input.scss 19:9  root stylesheet

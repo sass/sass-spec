@@ -18,12 +18,74 @@ a {
 
 <===>
 ================================================================================
-<===> simplified/multiplicative_and_additive/input.scss
-a {b: calc(2 * 3 + 4 / 5 - 6)}
+<===> simplified/multiplicative_and_additive/chain/input.scss
+a {b: calc(2 * 3 + 4 / 5 - 6 / 7 + 8)}
 
-<===> simplified/multiplicative_and_additive/output.css
+<===> simplified/multiplicative_and_additive/chain/output.css
 a {
-  b: 0.8;
+  b: 13.9428571429;
+}
+
+<===>
+================================================================================
+<===> simplified/multiplicative_and_additive/head/input.scss
+a {b: calc(1 + 2 / 3)}
+
+<===> simplified/multiplicative_and_additive/head/output.css
+a {
+  b: 1.6666666667;
+}
+
+<===>
+================================================================================
+<===> simplified/multiplicative_and_additive/chain_head/input.scss
+a {b: calc(1 + 2 + 3 - 4 / 5)}
+
+<===> simplified/multiplicative_and_additive/chain_head/output.css
+a {
+  b: 5.2;
+}
+
+<===>
+================================================================================
+<===> simplified/multiplicative_and_additive/tail/input.scss
+a {b: calc(1 / 2 + 3)}
+
+<===> simplified/multiplicative_and_additive/tail/output.css
+a {
+  b: 3.5;
+}
+
+<===>
+================================================================================
+<===> simplified/multiplicative_and_additive/chain_tail/input.scss
+a {b: calc(1 / 2 + 3 + 4 - 5)}
+
+<===> simplified/multiplicative_and_additive/chain_tail/output.css
+a {
+  b: 2.5;
+}
+
+<===>
+================================================================================
+<===> simplified/all/head/input.scss
+// Regression test
+a {b: calc(1 + 2 * 3 / 4)}
+
+<===> simplified/all/head/output.css
+a {
+  b: 2.5;
+}
+
+<===>
+================================================================================
+<===> simplified/all/tail/input.scss
+// Regression test
+a {b: calc(1 / 2 * 3 + 4)}
+
+<===> simplified/all/tail/output.css
+a {
+  b: 5.5;
 }
 
 <===>

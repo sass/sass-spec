@@ -41,16 +41,17 @@ Error: Undefined operation "get-module("meta") * get-module("meta")".
 <===>
 ================================================================================
 <===> error/division/input.scss
+@use "sass:math";
 @use "sass:meta";
-$_: meta.get-module(meta) / meta.get-module(meta);
+$_: math.div(meta.get-module(meta), meta.get-module(meta));
 
 <===> error/division/error
 Error: Undefined operation "get-module("meta") / get-module("meta")".
   ,
-2 | $_: meta.get-module(meta) / meta.get-module(meta);
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | $_: math.div(meta.get-module(meta), meta.get-module(meta));
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   '
-  input.scss 2:5  root stylesheet
+  input.scss 3:5  root stylesheet
 
 <===>
 ================================================================================

@@ -17,14 +17,14 @@ it('emits debug to stderr by default', () => {
 describe('deprecation warning', () => {
   // Regression test for sass/dart-sass#1790
   it('passes the message and span to the logger', done => {
-    compileString('* > { --foo: bar }', {
+    compileString('a {b: if(true, 1, 2)}', {
       logger: {
         warn(message: string, {span}: {span?: SourceSpan}) {
-          expect(message).toContain('only valid for nesting');
+          expect(message).toContain('The Sass if() syntax');
           expect(span?.start.line).toBe(0);
-          expect(span?.start.column).toBe(0);
+          expect(span?.start.column).toBe(6);
           expect(span?.end.line).toBe(0);
-          expect(span?.end.column).toBe(3);
+          expect(span?.end.column).toBe(20);
           done();
         },
       },

@@ -88,7 +88,7 @@ $a: right;
 
 <===> conflict/error
 Error: This variable is available from multiple global modules.
-    ,
+    ,--> _midstream.scss
 1   | @use "left" as *;
     | ================ includes variable
 2   | @use "right" as *;
@@ -96,6 +96,10 @@ Error: This variable is available from multiple global modules.
 ... |
 4   | $a: c !default;
     | ^^^^^^^^^^^^^^ variable use
+    '
+    ,--> input.scss
+2   | $_: meta.load("midstream", $with: (a: b));
+    |     ===================================== invocation
     '
   _midstream.scss 4:1  load()
   input.scss 2:5       root stylesheet
@@ -147,20 +151,13 @@ $module: meta.load("other", $with: ("-a": b));
 $-a: c !default;
 d {e: $-a}
 
-<===> private/matching/dash/output.css
-d {
-  e: b;
-}
-
-<===> private/matching/dash/warning
-DEPRECATION WARNING [with-private]: Configuring private variables (such as $-a) is deprecated.
-This will be an error in Dart Sass 2.0.0.
-
+<===> private/matching/dash/error
+Error: Private variable $-a can't be configured.
   ,
 2 | $module: meta.load("other", $with: ("-a": b));
   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   '
-    input.scss 2:10  root stylesheet
+  input.scss 2:10  root stylesheet
 
 <===>
 ================================================================================
@@ -173,20 +170,13 @@ $module: meta.load("other", $with: ("_a": b));
 $_a: c !default;
 d {e: $_a}
 
-<===> private/matching/underscore/output.css
-d {
-  e: b;
-}
-
-<===> private/matching/underscore/warning
-DEPRECATION WARNING [with-private]: Configuring private variables (such as $_a) is deprecated.
-This will be an error in Dart Sass 2.0.0.
-
+<===> private/matching/underscore/error
+Error: Private variable $-a can't be configured.
   ,
 2 | $module: meta.load("other", $with: ("_a": b));
   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   '
-    input.scss 2:10  root stylesheet
+  input.scss 2:10  root stylesheet
 
 <===>
 ================================================================================
@@ -199,20 +189,13 @@ $module: meta.load("other", $with: ("-a": b));
 $_a: c !default;
 d {e: $_a}
 
-<===> private/different/output.css
-d {
-  e: b;
-}
-
-<===> private/different/warning
-DEPRECATION WARNING [with-private]: Configuring private variables (such as $-a) is deprecated.
-This will be an error in Dart Sass 2.0.0.
-
+<===> private/different/error
+Error: Private variable $-a can't be configured.
   ,
 2 | $module: meta.load("other", $with: ("-a": b));
   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   '
-    input.scss 2:10  root stylesheet
+  input.scss 2:10  root stylesheet
 
 <===>
 ================================================================================

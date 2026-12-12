@@ -142,43 +142,27 @@ Error: Positional arguments must come before keyword arguments.
 <===>
 ================================================================================
 <===> error/splat/before_positional/input.scss
-// TODO - https://github.com/sass/sass-spec/issues/2073: This will be an error in Dart Sass 2
 a {b: rgb([1, 2]..., 3)}
 
-<===> error/splat/before_positional/output.css
-a {
-  b: rgb(3, 1, 2);
-}
-
-<===> error/splat/before_positional/warning
-DEPRECATION WARNING [misplaced-rest]: Positional arguments must come before rest arguments.
-This will be an error in Dart Sass 2.0.0.
-
+<===> error/splat/before_positional/error
+Error: Positional arguments must come before rest arguments.
   ,
-2 | a {b: rgb([1, 2]..., 3)}
+1 | a {b: rgb([1, 2]..., 3)}
   |                      ^ positional argument
   |           ====== rest argument
   '
-    input.scss 2:22  root stylesheet
+  input.scss 1:22  root stylesheet
 
 <===>
 ================================================================================
 <===> error/splat/before_named/input.scss
-// TODO - https://github.com/sass/sass-spec/issues/2073: This will be an error in Dart Sass 2
 a {b: rgb([1, 2]..., $blue: 3)}
 
-<===> error/splat/before_named/output.css
-a {
-  b: rgb(1, 2, 3);
-}
-
-<===> error/splat/before_named/warning
-DEPRECATION WARNING [misplaced-rest]: Named arguments must come before rest arguments.
-This will be an error in Dart Sass 2.0.0.
-
+<===> error/splat/before_named/error
+Error: Named arguments must come before rest arguments.
   ,
-2 | a {b: rgb([1, 2]..., $blue: 3)}
+1 | a {b: rgb([1, 2]..., $blue: 3)}
   |                      ^^^^^^^^ named argument
   |           ====== rest argument
   '
-    input.scss 2:22  root stylesheet
+  input.scss 1:22  root stylesheet

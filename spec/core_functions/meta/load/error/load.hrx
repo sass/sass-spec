@@ -28,9 +28,13 @@ c {d: meta.load("input")}
 
 <===> loop/error
 Error: Module loop: input.scss is already being loaded.
-  ,
+  ,--> _other.scss
 2 | c {d: meta.load("input")}
-  |       ^^^^^^^^^^^^^^^^^^
+  |       ^^^^^^^^^^^^^^^^^^ 
+  '
+  ,--> input.scss
+2 | $_: meta.load("other");
+  |     ================== invocation
   '
   _other.scss 2:7  load()
   input.scss 2:5   root stylesheet

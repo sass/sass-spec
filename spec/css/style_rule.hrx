@@ -401,22 +401,17 @@ a d {
   "++"
 } {a: b}
 
-<===> error/commented_closing_comment_in_interpolation/output.css
-
-<===> error/commented_closing_comment_in_interpolation/warning
-DEPRECATION WARNING [bogus-combinators]: The selector "+ +" is invalid CSS. It will be omitted from the generated CSS.
-This will be an error in Dart Sass 2.0.0.
-
-More info: https://sass-lang.com/d/bogus-combinators
-
-  ,
-5 | / #{
-6 | |   // */
-7 | |   "++"
-8 | | } {a: b}
-  | '-^
+<===> error/commented_closing_comment_in_interpolation/error
+Error: expected selector.
+  ,--> input.scss
+7 |   "++"
+  |   ^^^^ 
   '
-    input.scss 5:1  root stylesheet
+  ,
+1 | ++ 
+  |  = error in interpolated output
+  '
+  input.scss 7:3  root stylesheet
 
 <===>
 ================================================================================

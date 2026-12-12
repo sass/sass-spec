@@ -8,14 +8,7 @@
     c: call(calc, 3px * 3%);
 }
 
-<===> output.css
-.test {
-  a: custom;
-  b: -foo-calc(2px * 2%);
-  c: custom;
-}
-
-<===> warning
+<===> error
 DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
 Use meta.call instead.
 
@@ -27,12 +20,10 @@ More info and automated migrator: https://sass-lang.com/d/import
   '
     input.scss 7:8  root stylesheet
 
-DEPRECATION WARNING [call-string]: Passing a string to call() is deprecated and will be illegal in Dart Sass 2.0.0.
-
-Recommendation: call(get-function(calc))
-
+Error: $function: calc is not a function reference.
+Call meta.get-function() to get a reference for a function name.
   ,
 7 |     c: call(calc, 3px * 3%);
   |        ^^^^^^^^^^^^^^^^^^^^
   '
-    input.scss 7:8  root stylesheet
+  input.scss 7:8  root stylesheet

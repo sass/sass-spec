@@ -5,9 +5,6 @@
 import {
   Deprecation,
   Importer,
-  SassColor,
-  SassNumber,
-  Value,
   Version,
   compileString,
   deprecations,
@@ -15,9 +12,15 @@ import {
 
 import {URL, captureStdio} from './utils';
 
+const emptyStylesheetImporter: Importer = {
+  canonicalize: () => new URL('noop:noop'),
+  load: () => ({contents: '', syntax: 'scss'}),
+};
+
 describe('a warning', () => {
   it('is emitted with no flags', done => {
-    compileString('a { $b: c !global; }', {
+    compileString('@import "other"', {
+      importers: [emptyStylesheetImporter],
       logger: {
         warn(
           message: string,
@@ -25,7 +28,7 @@ describe('a warning', () => {
             deprecationType,
           }: {deprecation: boolean; deprecationType?: Deprecation},
         ) {
-          expect(deprecationType).toEqual(deprecations['new-global']);
+          expect(deprecationType).toEqual(deprecations['import']);
           done();
         },
       },
@@ -33,7 +36,7 @@ describe('a warning', () => {
   });
 
   it('is emitted with different deprecation type silenced', done => {
-    compileString('a { $b: c !global; }', {
+    compileString('a { $b: if(true, c, d); }', {
       logger: {
         warn(
           message: string,
@@ -41,18 +44,19 @@ describe('a warning', () => {
             deprecationType,
           }: {deprecation: boolean; deprecationType?: Deprecation},
         ) {
-          expect(deprecationType).toEqual(deprecations['new-global']);
+          expect(deprecationType).toEqual(deprecations['if-function']);
           done();
         },
       },
-      silenceDeprecations: ['call-string'],
+      silenceDeprecations: ['import'],
     });
   });
 
   it('is not emitted when deprecation silenced', () => {
     const stdio = captureStdio(() => {
-      compileString('a { $b: c !global; }', {
-        silenceDeprecations: [deprecations['new-global']],
+      compileString('@import "other"', {
+        importers: [emptyStylesheetImporter],
+        silenceDeprecations: [deprecations['import']],
       });
     });
     expect(stdio.err).toBe('');
@@ -60,8 +64,8 @@ describe('a warning', () => {
 
   it('is not emitted when deprecation silenced without a list', () => {
     const stdio = captureStdio(() => {
-      compileString('a { $b: c !global; }', {
-        silenceDeprecations: deprecations['new-global'],
+      compileString('a { $b: if(true, c, d); }', {
+        silenceDeprecations: deprecations['if-function'],
       });
     });
     expect(stdio.err).toBe('');
@@ -69,8 +73,9 @@ describe('a warning', () => {
 
   it('is not emitted when deprecation id silenced', () => {
     const stdio = captureStdio(() => {
-      compileString('a { $b: c !global; }', {
-        silenceDeprecations: ['new-global'],
+      compileString('@import "other"', {
+        importers: [emptyStylesheetImporter],
+        silenceDeprecations: ['import'],
       });
     });
     expect(stdio.err).toBe('');
@@ -78,8 +83,9 @@ describe('a warning', () => {
 
   it('is emitted for making same deprecation fatal and silent', done => {
     compileString('a { b: c; }', {
-      fatalDeprecations: ['new-global'],
-      silenceDeprecations: ['new-global'],
+      importers: [emptyStylesheetImporter],
+      fatalDeprecations: ['import'],
+      silenceDeprecations: ['import'],
       logger: {
         warn(message: string) {
           expect(message).toContain('Ignoring setting to silence');
@@ -91,7 +97,8 @@ describe('a warning', () => {
 
   it('is emitted for enabling active deprecation', done => {
     compileString('a { b: c; }', {
-      futureDeprecations: ['new-global'],
+      importers: [emptyStylesheetImporter],
+      futureDeprecations: ['import'],
       logger: {
         warn(message: string) {
           expect(message).toContain('does not need to be explicitly enabled');
@@ -102,10 +109,10 @@ describe('a warning', () => {
   });
 
   it('is emitted for an excluded fatal deprecation', done => {
-    compileString('a { $b: c !global; }', {
+    compileString('a { $b: if(true, c, d); }', {
       fatalDeprecations: {
         include: new Version(1, 105, 0),
-        exclude: 'new-global',
+        exclude: 'if-function',
       },
       logger: {
         warn(
@@ -114,7 +121,7 @@ describe('a warning', () => {
             deprecationType,
           }: {deprecation: boolean; deprecationType?: Deprecation},
         ) {
-          expect(deprecationType).toEqual(deprecations['new-global']);
+          expect(deprecationType).toEqual(deprecations['if-function']);
           done();
         },
       },
@@ -142,49 +149,45 @@ describe('a warning', () => {
 describe('an error', () => {
   it('is thrown when deprecation made fatal', () => {
     expect(() =>
-      compileString('a { $b: c !global; }', {
-        fatalDeprecations: [deprecations['new-global']],
+      compileString('@import "other"', {
+        importers: [emptyStylesheetImporter],
+        fatalDeprecations: [deprecations['import']],
       }),
     ).toThrowError();
   });
 
   it('is thrown when deprecation id made fatal', () => {
     expect(() =>
-      compileString('a { $b: c !global; }', {
-        fatalDeprecations: [deprecations['new-global']],
+      compileString('@import "other"', {
+        importers: [emptyStylesheetImporter],
+        fatalDeprecations: [deprecations['import']],
       }),
     ).toThrowError();
   });
 
   it('is thrown when version made fatal', () => {
     expect(() =>
-      compileString('a { $b: c !global; }', {
-        fatalDeprecations: [new Version(1, 17, 2)],
+      compileString('@import "other"', {
+        importers: [emptyStylesheetImporter],
+        fatalDeprecations: [new Version(1, 80, 0)],
       }),
     ).toThrowError();
   });
 
   it('is thrown when deprecation made fatal without a list', () => {
     expect(() =>
-      compileString('a { $b: c !global; }', {
-        fatalDeprecations: deprecations['new-global'],
-      }),
-    ).toThrowError();
-  });
-
-  it('is thrown for a Dart Sass 2 warning', () => {
-    expect(() =>
-      compileString('a { $b: c !global; }', {
-        fatalDeprecations: deprecations.dartSass2,
+      compileString('a { $b: if(true, c, d); }', {
+        fatalDeprecations: deprecations['if-function'],
       }),
     ).toThrowError();
   });
 
   it('is thrown and warning emitted when both fatal and silenced', done => {
     expect(() =>
-      compileString('a { $b: c !global; }', {
-        fatalDeprecations: ['new-global'],
-        silenceDeprecations: ['new-global'],
+      compileString('@import "other"', {
+        importers: [emptyStylesheetImporter],
+        fatalDeprecations: ['import'],
+        silenceDeprecations: ['import'],
         logger: {
           warn(message: string) {
             expect(message).toContain('Ignoring setting to silence');
@@ -310,48 +313,49 @@ xdescribe('for a future deprecation,', () => {
   });
 });
 
-describe('color deprecations', () => {
+// Excluding these tests since there aren't any API deprecations currently
+xdescribe('API deprecations', () => {
   it('emit a warning outside of any compilation', () => {
-    const stdio = captureStdio(() => {
-      void new SassColor({red: 255, green: 0, blue: 0, space: 'rgb'}).red;
-    });
-    expect(stdio.err).toContain('color-4-api');
+    // const stdio = captureStdio(() => {
+    //   void new SassColor({red: 255, green: 0, blue: 0, space: 'rgb'}).red;
+    // });
+    // expect(stdio.err).toContain('color-4-api');
   });
 
   it('emit a warning when compilation not silenced', () => {
-    const stdio = captureStdio(() => {
-      compileString('a { b: fn(red); }', {
-        functions: {
-          'fn($color)': (args: Value[]) =>
-            new SassNumber(args[0].assertColor().red),
-        },
-      });
-    });
-    expect(stdio.err).toContain('color-4-api');
+    // const stdio = captureStdio(() => {
+    //   compileString('a { b: fn(red); }', {
+    //     functions: {
+    //       'fn($color)': (args: Value[]) =>
+    //         new SassNumber(args[0].assertColor().red),
+    //     },
+    //   });
+    // });
+    // expect(stdio.err).toContain('color-4-api');
   });
 
   it('emit no warning when silenced in current compilation', () => {
-    const stdio = captureStdio(() => {
-      compileString('a { b: fn(red); }', {
-        silenceDeprecations: ['color-4-api'],
-        functions: {
-          'fn($color)': (args: Value[]) =>
-            new SassNumber(args[0].assertColor().red),
-        },
-      });
-    });
-    expect(stdio.err).toEqual('');
+    // const stdio = captureStdio(() => {
+    //   compileString('a { b: fn(red); }', {
+    //     silenceDeprecations: ['color-4-api'],
+    //     functions: {
+    //       'fn($color)': (args: Value[]) =>
+    //         new SassNumber(args[0].assertColor().red),
+    //     },
+    //   });
+    // });
+    // expect(stdio.err).toEqual('');
   });
 
   it('throw an error when made fatal in current compilation', () => {
-    expect(() =>
-      compileString('a { b: fn(red); }', {
-        fatalDeprecations: ['color-4-api'],
-        functions: {
-          'fn($color)': (args: Value[]) =>
-            new SassNumber(args[0].assertColor().red),
-        },
-      }),
-    ).toThrowError();
+    // expect(() =>
+    //   compileString('a { b: fn(red); }', {
+    //     fatalDeprecations: ['color-4-api'],
+    //     functions: {
+    //       'fn($color)': (args: Value[]) =>
+    //         new SassNumber(args[0].assertColor().red),
+    //     },
+    //   }),
+    // ).toThrowError();
   });
 });

@@ -15,7 +15,7 @@ describe('compileString', () => {
       it("doesn't take its syntax from the URL's extension", () => {
         // Shouldn't parse the file as the indented syntax.
         expect(
-          compileString('a {b: c}', {url: new URL('file:///foo.sass')}).css,
+          compileString('a {b: c}', {url: new URL('asdf:///foo.sass')}).css,
         ).toBe('a {\n  b: c;\n}');
       });
     });
@@ -26,7 +26,7 @@ describe('compileString', () => {
       });
 
       it('contains the URL if one is passed', () => {
-        const url = new URL('file:///foo.scss');
+        const url = new URL('asdf:///foo.scss');
         expect(compileString('a {b: c}', {url}).loadedUrls).toEqual([url]);
       });
 
