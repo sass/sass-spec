@@ -1,8 +1,10 @@
 <===> _util.scss
+@use "sass:map";
 @use "sass:meta";
 
 @mixin print-function-map($functions) {
   a {
+    names: meta.inspect(map.keys($functions));
     @each $name, $function in $functions {
       #{$name}: meta.call($function);
     }
@@ -41,6 +43,7 @@ a {
 
 <===> multiple/output.css
 a {
+  names: b, c, d;
   b: b value;
   c: c value;
   d: d value;
@@ -61,6 +64,7 @@ a {
 
 <===> dash_sensitive/output.css
 a {
+  names: b-c, d-e;
   b-c: b-c value;
   d-e: d_e value;
 }
@@ -78,7 +82,7 @@ a {b: meta.inspect(meta.module-functions("other"))}
 
 <===> escape/output.css
 a {
-  b: ("\\$": get-function("\\$"));
+  b: (\$: get-function("\\$"));
 }
 
 <===>
@@ -97,6 +101,7 @@ a {
 
 <===> as/output.css
 a {
+  names: c, d, e;
   c: c value;
   d: d value;
   e: e value;
@@ -121,6 +126,7 @@ a {
 
 <===> through_import/output.css
 a {
+  names: b, c, d;
   b: b value;
   c: c value;
   d: d value;
@@ -179,6 +185,7 @@ a {
 
 <===> through_forward/bare/output.css
 a {
+  names: b, c, d;
   b: b value;
   c: c value;
   d: d value;
@@ -203,6 +210,7 @@ a {
 
 <===> through_forward/as/output.css
 a {
+  names: b-c, b-d, b-e;
   b-c: c value;
   b-d: d value;
   b-e: e value;
@@ -227,6 +235,7 @@ a {
 
 <===> through_forward/show/output.css
 a {
+  names: b, c;
   b: b value;
   c: c value;
 }
@@ -250,6 +259,7 @@ a {
 
 <===> through_forward/hide/output.css
 a {
+  names: (d,);
   d: d value;
 }
 
@@ -269,6 +279,7 @@ a {
 
 <===> module_value/output.css
 a {
+  names: b, c, d;
   b: b value;
   c: c value;
   d: d value;
@@ -290,6 +301,7 @@ a {
 
 <===> named/output.css
 a {
+  names: b, c, d;
   b: b value;
   c: c value;
   d: d value;
