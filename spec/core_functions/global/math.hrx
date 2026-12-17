@@ -104,15 +104,37 @@ a {
 
 <===>
 ================================================================================
-<===> random/input.scss
-a {b: random(5) <= 5}
+<===> random/zero_args/input.scss
+a {b: random() <= 1}
 
-<===> random/output.css
+<===> random/zero_args/output.css
 a {
   b: true;
 }
 
-<===> random/warning
+<===> random/zero_args/warning
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.random instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ,
+1 | a {b: random() <= 1}
+  |       ^^^^^^^^
+  '
+    input.scss 1:7  root stylesheet
+
+<===>
+================================================================================
+<===> random/one_arg/positional/input.scss
+a {b: random(5) <= 5}
+
+<===> random/one_arg/positional/output.css
+a {
+  b: true;
+}
+
+<===> random/one_arg/positional/warning
 DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
 Use math.random instead.
 
@@ -123,6 +145,75 @@ More info and automated migrator: https://sass-lang.com/d/import
   |       ^^^^^^^^^
   '
     input.scss 1:7  root stylesheet
+
+<===>
+================================================================================
+<===> random/one_arg/named/input.scss
+a {b: random($limit: 5) <= 5}
+
+<===> random/one_arg/named/output.css
+a {
+  b: true;
+}
+
+<===> random/one_arg/named/warning
+DEPRECATION WARNING [global-builtin]: Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+Use math.random instead.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+  ,
+1 | a {b: random($limit: 5) <= 5}
+  |       ^^^^^^^^^^^^^^^^^
+  '
+    input.scss 1:7  root stylesheet
+
+<===>
+================================================================================
+<===> random/two_args/input.scss
+a {b: random(0, 100)}
+
+<===> random/two_args/output.css
+a {
+  b: random(0, 100);
+}
+
+<===>
+================================================================================
+<===> random/three_args/input.scss
+a {b: random(0, 100, 10)}
+
+<===> random/three_args/output.css
+a {
+  b: random(0, 100, 10);
+}
+
+<===>
+================================================================================
+<===> random/four_args/input.scss
+a {b: random(property-scoped, 0, 100, 10)}
+
+<===> random/four_args/output.css
+a {
+  b: random(property-scoped, 0, 100, 10);
+}
+
+<===>
+================================================================================
+<===> random/error/named/input.scss
+a {b: random($unknown: 5)}
+
+<===> random/error/named/error
+Error: No parameter named $unknown.
+  ,--> input.scss
+1 | a {b: random($unknown: 5)}
+  |       ^^^^^^^^^^^^^^^^^^^ invocation
+  '
+  ,
+1 | @function random($args...) {
+  |           ================ declaration
+  '
+  input.scss 1:7  root stylesheet
 
 <===>
 ================================================================================
