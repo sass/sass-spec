@@ -9,6 +9,17 @@ a {
 
 <===>
 ================================================================================
+<===> whiteness/unitless/input.scss
+@use "sass:color";
+a {b: color.hwb(180 30 40% / 0.4)}
+
+<===> whiteness/unitless/output.css
+a {
+  b: hsla(180, 33.3333333333%, 45%, 0.4);
+}
+
+<===>
+================================================================================
 <===> whiteness/above_max/input.scss
 @use "sass:color";
 a {b: color.hwb(0 101% 40%)}
@@ -38,6 +49,17 @@ a {b: color.hwb(0 var(--c) 40%)}
 <===> whiteness/var/output.css
 a {
   b: hwb(0 var(--c) 40%);
+}
+
+<===>
+================================================================================
+<===> blackness/unitless/input.scss
+@use "sass:color";
+a {b: color.hwb(180 30% 40 / 0.4)}
+
+<===> blackness/unitless/output.css
+a {
+  b: hsla(180, 33.3333333333%, 45%, 0.4);
 }
 
 <===>

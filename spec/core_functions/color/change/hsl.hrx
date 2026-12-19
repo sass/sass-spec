@@ -141,6 +141,17 @@ a {
 
 <===>
 ================================================================================
+<===> saturation/unitless/input.scss
+@use "sass:color";
+a {b: color.change(plum, $saturation: 14)}
+
+<===> saturation/unitless/output.css
+a {
+  b: rgb(78.2470588235%, 71.1647058824%, 78.2470588235%);
+}
+
+<===>
+================================================================================
 <===> saturation/none/input.scss
 @use "sass:color";
 a {b: color.change(hsl(0deg 100% 50%), $saturation: none)}
@@ -225,6 +236,17 @@ a {b: color.change(red, $lightness: -20%)}
 <===> lightness/below_range/output.css
 a {
   b: hsl(0, 100%, -20%);
+}
+
+<===>
+================================================================================
+<===> lightness/unitless/input.scss
+@use "sass:color";
+a {b: color.change(red, $lightness: 63)}
+
+<===> lightness/unitless/output.css
+a {
+  b: rgb(100%, 26%, 26%);
 }
 
 <===>

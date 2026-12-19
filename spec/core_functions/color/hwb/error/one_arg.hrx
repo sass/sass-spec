@@ -110,26 +110,12 @@ Error: $channels: Expected whiteness channel to be a number, was "foo".
 
 <===>
 ================================================================================
-<===> whiteness/unit/none/input.scss
-@use "sass:color";
-a {b: color.hwb(0 30 40%)}
-
-<===> whiteness/unit/none/error
-Error: $whiteness: Expected 30 to have unit "%".
-  ,
-2 | a {b: color.hwb(0 30 40%)}
-  |       ^^^^^^^^^^^^^^^^^^^
-  '
-  input.scss 2:7  root stylesheet
-
-<===>
-================================================================================
 <===> whiteness/unit/wrong/input.scss
 @use "sass:color";
 a {b: color.hwb(0 30px 40%)}
 
 <===> whiteness/unit/wrong/error
-Error: $whiteness: Expected 30px to have unit "%".
+Error: $whiteness: Expected 30px to have unit "%" or no units.
   ,
 2 | a {b: color.hwb(0 30px 40%)}
   |       ^^^^^^^^^^^^^^^^^^^^^
@@ -152,26 +138,12 @@ Error: $channels: Expected blackness channel to be a number, was "foo".
 
 <===>
 ================================================================================
-<===> blackness/unit/none/input.scss
-@use "sass:color";
-a {b: color.hwb(0 30% 40)}
-
-<===> blackness/unit/none/error
-Error: $blackness: Expected 40 to have unit "%".
-  ,
-2 | a {b: color.hwb(0 30% 40)}
-  |       ^^^^^^^^^^^^^^^^^^^
-  '
-  input.scss 2:7  root stylesheet
-
-<===>
-================================================================================
 <===> blackness/unit/wrong/input.scss
 @use "sass:color";
 a {b: color.hwb(0 30% 40px)}
 
 <===> blackness/unit/wrong/error
-Error: $blackness: Expected 40px to have unit "%".
+Error: $blackness: Expected 40px to have unit "%" or no units.
   ,
 2 | a {b: color.hwb(0 30% 40px)}
   |       ^^^^^^^^^^^^^^^^^^^^^

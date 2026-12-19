@@ -42,11 +42,33 @@ a {
 
 <===>
 ================================================================================
+<===> saturation/unitless/input.scss
+@use "sass:color";
+a {b: color.adjust(red, $saturation: -10)}
+
+<===> saturation/unitless/output.css
+a {
+  b: rgb(95%, 5%, 5%);
+}
+
+<===>
+================================================================================
 <===> lightness/percent/input.scss
 @use "sass:color";
 a {b: color.adjust(red, $lightness: 10%)}
 
 <===> lightness/percent/output.css
+a {
+  b: #ff3333;
+}
+
+<===>
+================================================================================
+<===> lightness/unitless/input.scss
+@use "sass:color";
+a {b: color.adjust(red, $lightness: 10)}
+
+<===> lightness/unitless/output.css
 a {
   b: #ff3333;
 }
