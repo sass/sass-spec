@@ -75,6 +75,17 @@ a {
 
 <===>
 ================================================================================
+<===> whiteness/unitless/input.scss
+@use "sass:color";
+a {b: color.hwb(0, 30, 40%)}
+
+<===> whiteness/unitless/output.css
+a {
+  b: hsl(0, 33.3333333333%, 45%);
+}
+
+<===>
+================================================================================
 <===> whiteness/var/input.scss
 @use "sass:color";
 a {b: color.hwb(0, var(--c), 40%, 0.5)}
@@ -148,6 +159,17 @@ a {b: color.hwb(0, 30%, -1%, 0.5)}
 <===> blackness/below_min/output.css
 a {
   b: hsla(0, 102.8985507246%, 65.5%, 0.5);
+}
+
+<===>
+================================================================================
+<===> blackness/unitless/input.scss
+@use "sass:color";
+a {b: color.hwb(0, 30%, 40)}
+
+<===> blackness/unitless/output.css
+a {
+  b: hsl(0, 33.3333333333%, 45%);
 }
 
 <===>

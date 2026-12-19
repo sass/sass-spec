@@ -42,6 +42,17 @@ a {
 
 <===>
 ================================================================================
+<===> whiteness/unitless/input.scss
+@use "sass:color";
+a {b: color.change(#cc6666, $whiteness: 20)}
+
+<===> whiteness/unitless/output.css
+a {
+  b: #cc3333;
+}
+
+<===>
+================================================================================
 <===> whiteness/none/input.scss
 @use "sass:color";
 a {b: color.change(hwb(180deg 30% 50%), $whiteness: none)}
@@ -91,6 +102,17 @@ a {
 a {b: color.change(#993333, $blackness: 20%)}
 
 <===> blackness/low/output.css
+a {
+  b: #cc3333;
+}
+
+<===>
+================================================================================
+<===> blackness/unitless/input.scss
+@use "sass:color";
+a {b: color.change(#993333, $blackness: 20)}
+
+<===> blackness/unitless/output.css
 a {
   b: #cc3333;
 }

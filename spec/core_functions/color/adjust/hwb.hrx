@@ -75,6 +75,17 @@ a {
 
 <===>
 ================================================================================
+<===> whiteness/unitless/input.scss
+@use "sass:color";
+a {b: color.adjust(#cc6666, $whiteness: -20)}
+
+<===> whiteness/unitless/output.css
+a {
+  b: #cc3333;
+}
+
+<===>
+================================================================================
 <===> blackness/max/input.scss
 @use "sass:color";
 a {b: color.adjust(#993333, $blackness: 100%)}
@@ -146,6 +157,17 @@ a {
 a {b: color.adjust(#993333, $blackness: -20%)}
 
 <===> blackness/low/output.css
+a {
+  b: #cc3333;
+}
+
+<===>
+================================================================================
+<===> blackness/unitless/input.scss
+@use "sass:color";
+a {b: color.adjust(#993333, $blackness: -20)}
+
+<===> blackness/unitless/output.css
 a {
   b: #cc3333;
 }
