@@ -217,6 +217,48 @@ Error: This selector is invalid CSS.
 
 <===>
 ================================================================================
+<===> adjacent/stylesheet/input.scss
+[a]b {c: d}
+
+<===> adjacent/stylesheet/error
+Error: Adjacent compound selectors must be separated by whitespace.
+
+[a] b
+
+More info: https://sass-lang.com/d/adjacent-compounds
+  ,
+1 | [a]b {c: d}
+  | ^^^^
+  '
+  input.scss 1:1  root stylesheet
+
+<===>
+================================================================================
+<===> adjacent/function/input.scss
+@use 'sass:selector';
+
+a {
+  b: selector.parse("[c]d");
+}
+
+<===> adjacent/function/error
+Error: $selector: Adjacent compound selectors must be separated by whitespace.
+
+[c] d
+
+More info: https://sass-lang.com/d/adjacent-compounds
+  ,
+1 | [c]d
+  | ^^^^ 
+  '
+  ,--> input.scss
+4 |   b: selector.parse("[c]d");
+  |      ====================== invocation
+  '
+  - 1:1  root stylesheet
+
+<===>
+================================================================================
 <===> newline/child/before/input.sass
 a 
 > b
